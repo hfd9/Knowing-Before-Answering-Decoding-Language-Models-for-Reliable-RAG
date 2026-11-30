@@ -6,6 +6,8 @@
 
 ## 当前交接摘要
 
+- 2026-11-30 按用户要求记录[缺失条件下的有据回答执行计划](records/2026-11-30-missing-condition-research-plan.md)；恢复后先查真实复核，同时推进不依赖复核的轻量原型；未新增实验。
+
 - 2026-11-30 完成[SEC 开发来源快照核查](records/2026-11-30-sec-source-snapshot.md)；两份本地 HTML 可重放，未取得独立法律复核。
 
 - 2026-11-26 完成[IRS 开发来源本地快照与重放](records/2026-11-26-irs-source-snapshot.md)，两份 HTML 仅本地保存，40 项相关 CPU 测试通过；未发生独立评审。
