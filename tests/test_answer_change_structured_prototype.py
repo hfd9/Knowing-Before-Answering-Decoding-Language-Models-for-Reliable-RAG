@@ -48,6 +48,19 @@ class StructuredPrototypeTests(unittest.TestCase):
         rows[0]["start"] = "1999-01-01"
         with self.assertRaises(ValueError):
             self.parse(rows)
+
+    def test_discrete_dates_do_not_infer_intervening_coverage(self):
+        task = copy.deepcopy(self.task)
+        del task["window"]
+        task["possible_dates"] = ["2020-01-01", "2021-01-01"]
+        for version, day in zip(task["versions"], task["possible_dates"]):
+            del version["start"]
+            del version["end"]
+            version["date"] = day
+        raw = json.dumps({"versions": self.rows})
+        self.assertEqual(parse_and_merge(raw, task)["decision"], "conditional")
+        task["event_date"] = "2020-06-01"
+        self.assertEqual(parse_and_merge(raw, task)["reason"], "date_outside_possible_dates")
         rows = copy.deepcopy(self.rows)
         rows[0]["status"] = "unknown"
         with self.assertRaises(ValueError):

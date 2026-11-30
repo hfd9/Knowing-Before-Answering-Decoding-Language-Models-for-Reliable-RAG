@@ -66,3 +66,38 @@ def merge(window, versions, event_date=None):
         return {"decision": "common" if len(answers) == 1 else "conditional", "branches": branches}
     except (KeyError, TypeError, OverflowError) as exc:
         raise ValueError("malformed input") from exc
+
+
+def merge_points(possible_dates, versions, event_date=None):
+    """Merge explicitly enumerated dates, without asserting intervening coverage."""
+    try:
+        if not isinstance(possible_dates, list) or not possible_dates:
+            raise ValueError("empty possible dates")
+        dates = [_date(x) for x in possible_dates]
+        if len(set(dates)) != len(dates):
+            raise ValueError("duplicate possible dates")
+        if not isinstance(versions, list) or len(versions) != len(dates):
+            raise ValueError("one version per possible date required")
+        by_date = {}
+        seen = set()
+        for v in versions:
+            day = _date(v["date"])
+            vid = v["id"]
+            if day not in dates or day in by_date or not isinstance(vid, str) or not vid.strip() or vid in seen:
+                raise ValueError("invalid date or version ID")
+            seen.add(vid)
+            # Reuse the interval validator on exactly one day, without filling gaps.
+            single = dict(v, start=v["date"], end=v["date"])
+            by_date[day] = merge({"start": v["date"], "end": v["date"]}, [single])
+        if event_date is not None:
+            day = _date(event_date)
+            if day not in by_date:
+                return {"decision": "unknown", "reason": "date_outside_possible_dates"}
+            dates = [day]
+        if any(by_date[d]["decision"] == "unknown" for d in dates):
+            return {"decision": "unknown", "reason": "unresolved_version"}
+        branches = [by_date[d]["branches"][0] for d in sorted(dates)]
+        return {"decision": "common" if len({b["answer"] for b in branches}) == 1 else "conditional",
+                "branches": branches}
+    except (KeyError, TypeError) as exc:
+        raise ValueError("malformed point input") from exc

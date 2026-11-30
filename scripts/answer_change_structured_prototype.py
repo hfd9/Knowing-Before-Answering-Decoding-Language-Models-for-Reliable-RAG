@@ -5,7 +5,7 @@ output. This is a mechanical validation layer, not semantic evidence validation.
 """
 import json
 
-from scripts.answer_change_merge_prototype import merge
+from scripts.answer_change_merge_prototype import merge, merge_points
 
 
 def _unique_object(pairs):
@@ -60,6 +60,10 @@ def parse_and_merge(raw, task):
         versions = [{**v, "status": responses[v["id"]]["status"],
                      "answer": responses[v["id"]]["answer"],
                      "evidence": responses[v["id"]]["evidence"]} for v in metadata]
+        if ("window" in task) == ("possible_dates" in task):
+            raise ValueError("supply exactly one date domain")
+        if "possible_dates" in task:
+            return merge_points(task["possible_dates"], versions, task.get("event_date"))
         return merge(task["window"], versions, task.get("event_date"))
     except (KeyError, TypeError, json.JSONDecodeError) as exc:
         raise ValueError("malformed structured output or task") from exc

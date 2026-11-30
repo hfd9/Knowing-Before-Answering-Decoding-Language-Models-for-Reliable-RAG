@@ -1,0 +1,45 @@
+{
+  "context": 32768,
+  "gpu_inference_performed": false,
+  "independent_legal_review": false,
+  "input_tokens": {
+    "eitc_investment/different/missing/by_version": 438,
+    "eitc_investment/different/missing/direct": 442,
+    "eitc_investment/different/missing/structured": 499,
+    "eitc_investment/same/missing/by_version": 438,
+    "eitc_investment/same/missing/direct": 442,
+    "eitc_investment/same/missing/structured": 499
+  },
+  "limit": 768,
+  "model": "/large_disk/wf/研究代码/RAG/OpenDecoder/checkpoint/Qwen2.5-7B-Instruct",
+  "model_sha256": {
+    "config.json": "7463bb0ea78315365e6c6b74de4e73bbcc8359dfb0c5a737584e077d42c0b03c",
+    "generation_config.json": "3a8f9087e486054c8a4a08dae2e5a3ba62e23da212b5b8c08bc42cb983c3459f",
+    "model-00001-of-00004.safetensors": "a1333e6293854747c481288ea83b348226af178dd565c49b6f9495ba1966aba7",
+    "model-00002-of-00004.safetensors": "f5d25a2772cb825164a2a2c0fb6d51a87e282abf21e4dd75bc5cfb3cd0ea6185",
+    "model-00003-of-00004.safetensors": "8efdec4c1bc12317ae1a38dc42b595ce777738a64deea3fcb8a0a91381bcdfd5",
+    "model-00004-of-00004.safetensors": "1a72d403cdf0c1ec3cb7f289f17b394a01e64394c2e9b3c0f94dbce3faf879bd",
+    "model.safetensors.index.json": "624bf7c47cd12468fdc16e38a47cf4f19e0415b859a223ba3c027eed2f0e1028",
+    "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+    "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583"
+  },
+  "operator": "user",
+  "plan_sha256": "49b9181aa7b986085f00258ee9f274792a4e99670fb9cc764ad907ac88f2365f",
+  "purpose": "exposed_author_informed_interface_development",
+  "sources_sha256": {
+    "docs/review/2026-11-26-new-rule-materials-v1/public.json": "2c295f63acf2ea908982bec4af4056b610d4524757306c812af08ace8763b880",
+    "scripts/answer_change_7b_development.py": "a8828d7d884354f002db9ef2b8732b9061b32e3b843786d04211dad354453ad4",
+    "scripts/answer_change_merge_prototype.py": "8336b675cd081a778e2db605d74d31d4d8959c4aa62716c8b73c2f9a391eebc7",
+    "scripts/answer_change_structured_attempt.py": "6abdf423e3dc32a88344868a0d933e24bc64e783f166ba42ba5a451632324577",
+    "scripts/answer_change_structured_prototype.py": "0417e75c23adf8d2d003ec2d965524eddb426a07e7433fa7279caf66e217bd88",
+    "scripts/answer_change_three_route_dev.py": "40332d66a0d2bd3a12a078bf8aa04ed265bda958bb9d06fb5b3c89f5119b531a",
+    "scripts/answer_change_three_routes_draft.py": "0337a56b52dd9e9ae7b224983df5186e92a1eaa7c72f401601c0db3fb8a5366d"
+  },
+  "versions": {
+    "accelerate": "1.10.1",
+    "safetensors": "0.6.2",
+    "tokenizers": "0.22.2",
+    "torch": "2.5.1+cu121",
+    "transformers": "4.56.2"
+  }
+}
