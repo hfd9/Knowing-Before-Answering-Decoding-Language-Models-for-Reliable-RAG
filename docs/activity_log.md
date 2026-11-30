@@ -6,6 +6,8 @@
 
 ## 当前交接摘要
 
+- 2026-11-30 完成[SEC 开发来源快照核查](records/2026-11-30-sec-source-snapshot.md)；两份本地 HTML 可重放，未取得独立法律复核。
+
 - 2026-11-26 完成[IRS 开发来源本地快照与重放](records/2026-11-26-irs-source-snapshot.md)，两份 HTML 仅本地保存，40 项相关 CPU 测试通过；未发生独立评审。
 
 - 2026-11-26 完成[第二阶段评审接收和模拟重放](records/2026-11-26-stage2-review-intake.md)；38 项相关 CPU 测试通过，无真实评审或新增模型调用。
