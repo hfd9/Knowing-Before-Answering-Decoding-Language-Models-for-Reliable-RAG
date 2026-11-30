@@ -5,6 +5,7 @@ This is the official codebase for our paper **"Knowing Before Answering: Decodin
 Paper: https://arxiv.org/abs/2608.27661
 
 新会话先读 [项目交接入口 AGENTS.md](AGENTS.md)，快速了解研究背景、当前进度、文件位置与下一步。
+换服务器前后按[迁移与每阶段交接说明](docs/server-migration.md)检查 Git 之外的模型、快照和运行现场。
 实验和动作的持久记录集中在 [docs/records/](docs/records/README.md)，新增记录参考 [记录模板](docs/records/TEMPLATE.md)。
 
 本机长期 SSH 推送、首次公钥授权和诊断见 [Git 推送说明](docs/git_push.md)。
