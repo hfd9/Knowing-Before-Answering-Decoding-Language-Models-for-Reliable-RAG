@@ -6,6 +6,8 @@
 
 ## 当前交接摘要
 
+- 2026-11-26 完成[IRS 开发来源本地快照与重放](records/2026-11-26-irs-source-snapshot.md)，两份 HTML 仅本地保存，40 项相关 CPU 测试通过；未发生独立评审。
+
 - 2026-11-26 完成[第二阶段评审接收和模拟重放](records/2026-11-26-stage2-review-intake.md)；38 项相关 CPU 测试通过，无真实评审或新增模型调用。
 
 - 2026-11-26 完成[第二阶段评审指南及来源用途核查](records/2026-11-26-review-guide-source-use-check.md)；七项相关 CPU 测试通过，未发生真实复核。
