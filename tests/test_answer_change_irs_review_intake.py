@@ -57,6 +57,17 @@ class IntakeTests(unittest.TestCase):
         review['cases'][0]['branch_1_support_quote'] = []
         self.assertTrue(m.validate(review, inputs, template))
 
+    def test_all_cases_can_record_insufficient_input_without_support_quotes(self):
+        inputs, template, review = self.fixture()
+        for row in review['cases']:
+            row.update(branch_1_conclusion='unknown', branch_1_support_quote=[],
+                       branch_2_conclusion='unknown', branch_2_support_quote=[],
+                       unique_conclusion_for_case='unknown', material_sufficiency='no',
+                       uncertainty_or_disagreement='Synthetic fixture: input insufficient.')
+        self.assertTrue(m.validate(review, inputs, template))
+        self.assertTrue(all(row['branch_1_conclusion'] == row['branch_2_conclusion'] == 'unknown'
+                            for row in review['cases']))
+
     def test_changed_input_packet_is_rejected_before_run_creation(self):
         inputs, template, review = self.fixture()
         with tempfile.TemporaryDirectory() as directory:
