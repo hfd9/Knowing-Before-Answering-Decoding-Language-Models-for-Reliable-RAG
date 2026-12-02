@@ -6,6 +6,8 @@
 
 Git 包含交接、研究计划、代码、测试、环境说明、部分历史归档、当前开发包的计划和清单；是否实际推送以 Git 状态和远端为准。`runs/` 整体被 `.gitignore` 忽略，**不随 clone 迁移**；其中可能有来源快照、未完成运行、封存及评审材料，不应假设 Git 已备份这些内容。模型权重、Conda 环境、显卡和驱动也不由仓库提供。
 
+2026-12-02 新增独立的两次结构化提示修订运行，完整目录为 `runs/answer-change-structured-v2-interface-dev/`，seal 哈希和核验见[结果记录](records/2026-12-02-structured-v2-dev-results.md)。它与六次调用目录均需逐项决定并单独安全备份，不在 Git 中；当前备份与迁移权限未核实。恢复时在对应清单、源码、模型与项目环境匹配后用 `/large_disk/wf/miniconda3/envs/kba-rag/bin/python -m scripts.answer_change_structured_v2_dev verify` 核验，若路径迁移先处理下文的旧机路径假设，不覆盖已有运行。原只读迁移脚本不盘点此新目录，也不检查它的 seal。
+
 2026-11-30 核查时，IRS 和 SEC 两套来源快照各有三个文件，分别在 `runs/answer-change-irs-source-snapshot-v1/` 和 `runs/answer-change-sec-source-snapshot-v1/`；总大小约 732 KiB。原始网页未提交 Git，来源用途和再发布边界仍需分别判断。六次调用目录 `runs/answer-change-three-route-interface-v1/` 及真实 IRS 评审接收目录 `runs/answer-change-irs-review-intake-v1/` 当时都不存在；日后可能改变。`runs/` 中其余数据可能包括受限或封存材料，不为迁移而读取 380 题正文，也不自动公开或上传整个目录。
 
 ## 离开旧服务器前
