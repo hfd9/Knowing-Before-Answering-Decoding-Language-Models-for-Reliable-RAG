@@ -4,8 +4,7 @@ import json
 from pathlib import Path
 
 from scripts.answer_change_interface_v2_draft import build_messages
-from scripts.answer_change_render_draft import render
-from scripts.answer_change_structured_attempt import assess_attempt
+from scripts.answer_change_interface_flow_draft import respond
 
 
 def encode(data):
@@ -13,10 +12,8 @@ def encode(data):
 
 
 def evaluate(case):
-    assessment = assess_attempt(case['task'], case['status'], case['raw'])
-    decision = assessment['decision']
-    return {'messages': build_messages(case['public'], 'structured'), 'assessment': assessment,
-            'rendered': render(decision, case['descriptions']) if decision is not None else None}
+    return {'messages': build_messages(case['public'], 'structured'),
+            'flow': respond(case['task'], case['status'], case['raw'], case['descriptions'])}
 
 
 def create(directory, case):

@@ -7,6 +7,9 @@ from scripts.answer_change_interface_v2_draft import build_messages
 from scripts.answer_change_structured_attempt import assess_attempt
 from scripts.answer_change_render_draft import render
 from scripts.answer_change_synthetic_replay import create, verify
+from scripts.answer_change_interface_flow_draft import respond
+from scripts import answer_change_structured_v2_dev as v2
+from scripts import answer_change_three_route_dev as previous
 
 
 class SyntheticInterfaceFlowTests(unittest.TestCase):
@@ -81,12 +84,37 @@ class SyntheticInterfaceFlowTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             directory = Path(tmp) / 'simulation'
             create(directory, case)
-            self.assertEqual(verify(directory)['assessment']['decision']['decision'], 'conditional')
+            self.assertEqual(verify(directory)['flow']['assessment']['decision']['decision'], 'conditional')
             with self.assertRaises(FileExistsError):
                 create(directory, case)
             (directory / 'result.json').write_text('{}')
             with self.assertRaisesRegex(ValueError, 'seal mismatch'):
                 verify(directory)
+
+    def test_response_flow_distinguishes_failure_unknown_and_rendering(self):
+        desc = {'red': '红色', 'blue': '蓝色'}
+        raw = json.dumps({'versions': self.rows})
+        self.assertEqual(respond(self.task, 'complete', raw, desc)['response_status'], 'rendered')
+        self.assertEqual(respond(self.task, 'truncated', raw, desc)['response_status'], 'generation_incomplete')
+        self.assertEqual(respond(self.task, 'complete', json.dumps(self.rows), desc)['response_status'], 'invalid_format')
+        self.assertEqual(respond(self.task, 'complete', raw, {})['response_status'], 'render_failed')
+        self.rows[1].update(status='unknown', answer=None, evidence=[])
+        result = respond(self.task, 'complete', json.dumps({'versions': self.rows}), desc)
+        self.assertEqual(result['response_status'], 'unresolved')
+        self.assertEqual(result['response'], '无法根据现有信息确定结论。')
+
+    def test_development_plan_preserves_exposed_tasks_and_common_input(self):
+        public = previous.load(previous.SOURCE)
+        old = [x for x in previous.build_plan(public) if x['route'] == 'structured']
+        new = v2.build_plan(public)
+        self.assertEqual(len(new), 2)
+        for before, after in zip(old, new):
+            self.assertEqual(before['id'], after['id'])
+            self.assertEqual(before['task'], after['task'])
+            self.assertEqual(before['messages'][0], after['messages'][0])
+            self.assertEqual(before['messages'][1]['content'].rsplit('\n\n', 1)[0],
+                             after['messages'][1]['content'].rsplit('\n\n', 1)[0])
+            self.assertNotEqual(before['messages'][1], after['messages'][1])
 
 
 if __name__ == '__main__':
