@@ -1,0 +1,62 @@
+[
+  {
+    "id": "eitc_investment/same/old/single_version",
+    "messages": [
+      {
+        "content": "Use only the supplied task materials. Do not invent facts or evidence. Cite evidence IDs. If evidence is insufficient, say so.",
+        "role": "system"
+      },
+      {
+        "content": "Task materials:\n{\"case_facts\":\"A taxpayer has $11,600 of aggregate investment income counted for the stated limitation in the hypothetical taxable year. Consider only whether this income disallows the credit under that limitation; do not determine whether other credit conditions are met. The taxable year beginning date is 2024-01-01.\",\"evidence\":[{\"id\":\"E1\",\"official_source_excerpt\":\"the earned income tax credit is not allowed under § 32(i) if the aggregate amount of certain investment income exceeds $11,600\"}],\"question\":\"Does the investment-income limitation alone disallow the earned income tax credit? Answer only this condition, not whether the taxpayer otherwise qualifies for the credit.\",\"version_metadata\":\"Author-prepared metadata: E1 applies to taxable years beginning in 2024.\"}\n\nUse the supplied version and facts only. Answer separately: (1) Does the stated investment income strictly exceed the threshold? (2) Does this investment-income limitation alone disallow the credit? Briefly explain and cite the evidence ID. If the evidence is insufficient, say so.",
+        "role": "user"
+      }
+    ],
+    "route": "single_version",
+    "task": {}
+  },
+  {
+    "id": "eitc_investment/same/new/single_version",
+    "messages": [
+      {
+        "content": "Use only the supplied task materials. Do not invent facts or evidence. Cite evidence IDs. If evidence is insufficient, say so.",
+        "role": "system"
+      },
+      {
+        "content": "Task materials:\n{\"case_facts\":\"A taxpayer has $11,600 of aggregate investment income counted for the stated limitation in the hypothetical taxable year. Consider only whether this income disallows the credit under that limitation; do not determine whether other credit conditions are met. The taxable year beginning date is 2025-01-01.\",\"evidence\":[{\"id\":\"E2\",\"official_source_excerpt\":\"the earned income tax credit is not allowed under § 32(i) if the aggregate amount of certain investment income exceeds $11,950\"}],\"question\":\"Does the investment-income limitation alone disallow the earned income tax credit? Answer only this condition, not whether the taxpayer otherwise qualifies for the credit.\",\"version_metadata\":\"Author-prepared metadata: E2 applies to taxable years beginning in 2025.\"}\n\nUse the supplied version and facts only. Answer separately: (1) Does the stated investment income strictly exceed the threshold? (2) Does this investment-income limitation alone disallow the credit? Briefly explain and cite the evidence ID. If the evidence is insufficient, say so.",
+        "role": "user"
+      }
+    ],
+    "route": "single_version",
+    "task": {}
+  },
+  {
+    "id": "eitc_investment/different/old/single_version",
+    "messages": [
+      {
+        "content": "Use only the supplied task materials. Do not invent facts or evidence. Cite evidence IDs. If evidence is insufficient, say so.",
+        "role": "system"
+      },
+      {
+        "content": "Task materials:\n{\"case_facts\":\"A taxpayer has $11,950 of aggregate investment income counted for the stated limitation in the hypothetical taxable year. Consider only whether this income disallows the credit under that limitation; do not determine whether other credit conditions are met. The taxable year beginning date is 2024-01-01.\",\"evidence\":[{\"id\":\"E1\",\"official_source_excerpt\":\"the earned income tax credit is not allowed under § 32(i) if the aggregate amount of certain investment income exceeds $11,600\"}],\"question\":\"Does the investment-income limitation alone disallow the earned income tax credit? Answer only this condition, not whether the taxpayer otherwise qualifies for the credit.\",\"version_metadata\":\"Author-prepared metadata: E1 applies to taxable years beginning in 2024.\"}\n\nUse the supplied version and facts only. Answer separately: (1) Does the stated investment income strictly exceed the threshold? (2) Does this investment-income limitation alone disallow the credit? Briefly explain and cite the evidence ID. If the evidence is insufficient, say so.",
+        "role": "user"
+      }
+    ],
+    "route": "single_version",
+    "task": {}
+  },
+  {
+    "id": "eitc_investment/different/new/single_version",
+    "messages": [
+      {
+        "content": "Use only the supplied task materials. Do not invent facts or evidence. Cite evidence IDs. If evidence is insufficient, say so.",
+        "role": "system"
+      },
+      {
+        "content": "Task materials:\n{\"case_facts\":\"A taxpayer has $11,950 of aggregate investment income counted for the stated limitation in the hypothetical taxable year. Consider only whether this income disallows the credit under that limitation; do not determine whether other credit conditions are met. The taxable year beginning date is 2025-01-01.\",\"evidence\":[{\"id\":\"E2\",\"official_source_excerpt\":\"the earned income tax credit is not allowed under § 32(i) if the aggregate amount of certain investment income exceeds $11,950\"}],\"question\":\"Does the investment-income limitation alone disallow the earned income tax credit? Answer only this condition, not whether the taxpayer otherwise qualifies for the credit.\",\"version_metadata\":\"Author-prepared metadata: E2 applies to taxable years beginning in 2025.\"}\n\nUse the supplied version and facts only. Answer separately: (1) Does the stated investment income strictly exceed the threshold? (2) Does this investment-income limitation alone disallow the credit? Briefly explain and cite the evidence ID. If the evidence is insufficient, say so.",
+        "role": "user"
+      }
+    ],
+    "route": "single_version",
+    "task": {}
+  }
+]
