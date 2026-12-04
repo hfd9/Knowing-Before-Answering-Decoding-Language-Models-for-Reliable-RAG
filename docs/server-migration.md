@@ -6,6 +6,8 @@
 
 Git 包含交接、研究计划、代码、测试、环境说明、部分历史归档、当前开发包的计划和清单；是否实际推送以 Git 状态和远端为准。`runs/` 整体被 `.gitignore` 忽略，**不随 clone 迁移**；其中可能有来源快照、未完成运行、封存及评审材料，不应假设 Git 已备份这些内容。模型权重、Conda 环境、显卡和驱动也不由仓库提供。
 
+2026-12-04 软件版本 CPU 开发例的来源及四次运行在 `runs/cpython-version-feasibility-20261204/`，不随 Git 迁移。完整目录包含官方来源快照和原始输出，原始来源 SHA-256 与运行 seal 见[结果记录](records/2026-12-04-cpython-four-call-results.md)；备份位置、迁移和来源用途未核。保留已有现场，在安全恢复后执行 `python3 -B scripts/verify_cpython_four_call_dev.py` 检查原始输出及计划哈希，并核对来源文件 SHA-256；该检查不验证完整运行环境或来源真实性，不重新运行四格。系统 3.10.12 与 Conda 3.11.15 不在 Git 中，其构建和依赖同样需要另行核实和处理。
+
 2026-12-02 新增独立的两次结构化提示修订运行，完整目录为 `runs/answer-change-structured-v2-interface-dev/`，seal 哈希和核验见[结果记录](records/2026-12-02-structured-v2-dev-results.md)。它与六次调用目录均需逐项决定并单独安全备份，不在 Git 中；当前备份与迁移权限未核实。恢复时在对应清单、源码、模型与项目环境匹配后用 `/large_disk/wf/miniconda3/envs/kba-rag/bin/python -m scripts.answer_change_structured_v2_dev verify` 核验，若路径迁移先处理下文的旧机路径假设，不覆盖已有运行。原只读迁移脚本不盘点此新目录，也不检查它的 seal。
 
 2026-12-02 [四次单版本诊断](records/2026-12-02-single-version-diagnostic-results.md)已完成，计划和清单在 Git，完整运行目录 `runs/answer-change-single-version-diagnostic-v1/` 被忽略，应经授权安全单独保存、不覆盖；seal 的 SHA-256 为 `06477a91ab56896a60b65aa437c22d7c9e3a656f989d09921132bcc86a64a75d`。完整运行可在环境和模型路径匹配后用 `/large_disk/wf/miniconda3/envs/kba-rag/bin/python -m scripts.answer_change_single_version_diagnostic verify` 核验；部分现场无完整 seal，先检查不重跑。旧只读迁移脚本不检查此新包或运行目录。
