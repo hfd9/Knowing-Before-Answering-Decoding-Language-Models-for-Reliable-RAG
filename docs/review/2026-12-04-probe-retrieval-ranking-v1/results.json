@@ -1,0 +1,414 @@
+{
+  "source": "docs/review/2026-11-09-probe-existing-cache-audit-v1/corpus.csv",
+  "source_sha256": "fdcd3e6c6fe3ca22e8a2f5cad5be98cd342ef087938ace858c15977752239a24",
+  "expressions": {
+    "A": {
+      "paired_score_increases_all_30": 27,
+      "unknown_excluded": 1,
+      "pools": {
+        "all_known": {
+          "total": 59,
+          "I": 30,
+          "S": 29,
+          "measures": {
+            "probe_refuse": {
+              "auc": 0.7436781609195402,
+              "budgets": {
+                "10": {
+                  "I_found": 9.0,
+                  "I_recall": 0.3,
+                  "S_reviewed": 1.0,
+                  "precision": 0.9
+                },
+                "20": {
+                  "I_found": 15.0,
+                  "I_recall": 0.5,
+                  "S_reviewed": 5.0,
+                  "precision": 0.75
+                },
+                "30": {
+                  "I_found": 21.0,
+                  "I_recall": 0.7,
+                  "S_reviewed": 9.0,
+                  "precision": 0.7
+                }
+              }
+            },
+            "shorter_input": {
+              "auc": 0.5316091954022989,
+              "budgets": {
+                "10": {
+                  "I_found": 6.0,
+                  "I_recall": 0.2,
+                  "S_reviewed": 4.0,
+                  "precision": 0.6
+                },
+                "20": {
+                  "I_found": 10.0,
+                  "I_recall": 0.3333333333333333,
+                  "S_reviewed": 10.0,
+                  "precision": 0.5
+                },
+                "30": {
+                  "I_found": 16.0,
+                  "I_recall": 0.5333333333333333,
+                  "S_reviewed": 14.0,
+                  "precision": 0.5333333333333333
+                }
+              }
+            },
+            "longer_input": {
+              "auc": 0.46839080459770116,
+              "budgets": {
+                "10": {
+                  "I_found": 5.0,
+                  "I_recall": 0.16666666666666666,
+                  "S_reviewed": 5.0,
+                  "precision": 0.5
+                },
+                "20": {
+                  "I_found": 10.0,
+                  "I_recall": 0.3333333333333333,
+                  "S_reviewed": 10.0,
+                  "precision": 0.5
+                },
+                "30": {
+                  "I_found": 15.0,
+                  "I_recall": 0.5,
+                  "S_reviewed": 15.0,
+                  "precision": 0.5
+                }
+              }
+            },
+            "random": {
+              "auc": 0.5,
+              "budgets": {
+                "10": {
+                  "I_found": 5.084745762711864,
+                  "I_recall": 0.1694915254237288,
+                  "S_reviewed": 4.915254237288136,
+                  "precision": 0.5084745762711864
+                },
+                "20": {
+                  "I_found": 10.169491525423728,
+                  "I_recall": 0.3389830508474576,
+                  "S_reviewed": 9.830508474576272,
+                  "precision": 0.5084745762711864
+                },
+                "30": {
+                  "I_found": 15.254237288135593,
+                  "I_recall": 0.5084745762711864,
+                  "S_reviewed": 14.745762711864407,
+                  "precision": 0.5084745762711864
+                }
+              }
+            }
+          }
+        },
+        "matched_known": {
+          "total": 58,
+          "I": 29,
+          "S": 29,
+          "measures": {
+            "probe_refuse": {
+              "auc": 0.7360285374554102,
+              "budgets": {
+                "10": {
+                  "I_found": 8.0,
+                  "I_recall": 0.27586206896551724,
+                  "S_reviewed": 2.0,
+                  "precision": 0.8
+                },
+                "20": {
+                  "I_found": 15.0,
+                  "I_recall": 0.5172413793103449,
+                  "S_reviewed": 5.0,
+                  "precision": 0.75
+                },
+                "30": {
+                  "I_found": 21.0,
+                  "I_recall": 0.7241379310344828,
+                  "S_reviewed": 9.0,
+                  "precision": 0.7
+                }
+              }
+            },
+            "shorter_input": {
+              "auc": 0.5309155766944114,
+              "budgets": {
+                "10": {
+                  "I_found": 6.0,
+                  "I_recall": 0.20689655172413793,
+                  "S_reviewed": 4.0,
+                  "precision": 0.6
+                },
+                "20": {
+                  "I_found": 10.0,
+                  "I_recall": 0.3448275862068966,
+                  "S_reviewed": 10.0,
+                  "precision": 0.5
+                },
+                "30": {
+                  "I_found": 15.0,
+                  "I_recall": 0.5172413793103449,
+                  "S_reviewed": 15.0,
+                  "precision": 0.5
+                }
+              }
+            },
+            "longer_input": {
+              "auc": 0.4690844233055886,
+              "budgets": {
+                "10": {
+                  "I_found": 5.0,
+                  "I_recall": 0.1724137931034483,
+                  "S_reviewed": 5.0,
+                  "precision": 0.5
+                },
+                "20": {
+                  "I_found": 10.0,
+                  "I_recall": 0.3448275862068966,
+                  "S_reviewed": 10.0,
+                  "precision": 0.5
+                },
+                "30": {
+                  "I_found": 15.0,
+                  "I_recall": 0.5172413793103449,
+                  "S_reviewed": 15.0,
+                  "precision": 0.5
+                }
+              }
+            },
+            "random": {
+              "auc": 0.5,
+              "budgets": {
+                "10": {
+                  "I_found": 5.0,
+                  "I_recall": 0.1724137931034483,
+                  "S_reviewed": 5.0,
+                  "precision": 0.5
+                },
+                "20": {
+                  "I_found": 10.0,
+                  "I_recall": 0.3448275862068966,
+                  "S_reviewed": 10.0,
+                  "precision": 0.5
+                },
+                "30": {
+                  "I_found": 15.0,
+                  "I_recall": 0.5172413793103449,
+                  "S_reviewed": 15.0,
+                  "precision": 0.5
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "B": {
+      "paired_score_increases_all_30": 26,
+      "unknown_excluded": 1,
+      "pools": {
+        "all_known": {
+          "total": 59,
+          "I": 30,
+          "S": 29,
+          "measures": {
+            "probe_refuse": {
+              "auc": 0.7183908045977011,
+              "budgets": {
+                "10": {
+                  "I_found": 9.0,
+                  "I_recall": 0.3,
+                  "S_reviewed": 1.0,
+                  "precision": 0.9
+                },
+                "20": {
+                  "I_found": 14.0,
+                  "I_recall": 0.4666666666666667,
+                  "S_reviewed": 6.0,
+                  "precision": 0.7
+                },
+                "30": {
+                  "I_found": 21.0,
+                  "I_recall": 0.7,
+                  "S_reviewed": 9.0,
+                  "precision": 0.7
+                }
+              }
+            },
+            "shorter_input": {
+              "auc": 0.532183908045977,
+              "budgets": {
+                "10": {
+                  "I_found": 6.0,
+                  "I_recall": 0.2,
+                  "S_reviewed": 4.0,
+                  "precision": 0.6
+                },
+                "20": {
+                  "I_found": 10.0,
+                  "I_recall": 0.3333333333333333,
+                  "S_reviewed": 10.0,
+                  "precision": 0.5
+                },
+                "30": {
+                  "I_found": 16.0,
+                  "I_recall": 0.5333333333333333,
+                  "S_reviewed": 14.0,
+                  "precision": 0.5333333333333333
+                }
+              }
+            },
+            "longer_input": {
+              "auc": 0.46781609195402296,
+              "budgets": {
+                "10": {
+                  "I_found": 5.0,
+                  "I_recall": 0.16666666666666666,
+                  "S_reviewed": 5.0,
+                  "precision": 0.5
+                },
+                "20": {
+                  "I_found": 10.0,
+                  "I_recall": 0.3333333333333333,
+                  "S_reviewed": 10.0,
+                  "precision": 0.5
+                },
+                "30": {
+                  "I_found": 15.0,
+                  "I_recall": 0.5,
+                  "S_reviewed": 15.0,
+                  "precision": 0.5
+                }
+              }
+            },
+            "random": {
+              "auc": 0.5,
+              "budgets": {
+                "10": {
+                  "I_found": 5.084745762711864,
+                  "I_recall": 0.1694915254237288,
+                  "S_reviewed": 4.915254237288136,
+                  "precision": 0.5084745762711864
+                },
+                "20": {
+                  "I_found": 10.169491525423728,
+                  "I_recall": 0.3389830508474576,
+                  "S_reviewed": 9.830508474576272,
+                  "precision": 0.5084745762711864
+                },
+                "30": {
+                  "I_found": 15.254237288135593,
+                  "I_recall": 0.5084745762711864,
+                  "S_reviewed": 14.745762711864407,
+                  "precision": 0.5084745762711864
+                }
+              }
+            }
+          }
+        },
+        "matched_known": {
+          "total": 58,
+          "I": 29,
+          "S": 29,
+          "measures": {
+            "probe_refuse": {
+              "auc": 0.7086801426872771,
+              "budgets": {
+                "10": {
+                  "I_found": 9.0,
+                  "I_recall": 0.3103448275862069,
+                  "S_reviewed": 1.0,
+                  "precision": 0.9
+                },
+                "20": {
+                  "I_found": 14.0,
+                  "I_recall": 0.4827586206896552,
+                  "S_reviewed": 6.0,
+                  "precision": 0.7
+                },
+                "30": {
+                  "I_found": 20.0,
+                  "I_recall": 0.6896551724137931,
+                  "S_reviewed": 10.0,
+                  "precision": 0.6666666666666666
+                }
+              }
+            },
+            "shorter_input": {
+              "auc": 0.5309155766944114,
+              "budgets": {
+                "10": {
+                  "I_found": 6.0,
+                  "I_recall": 0.20689655172413793,
+                  "S_reviewed": 4.0,
+                  "precision": 0.6
+                },
+                "20": {
+                  "I_found": 10.0,
+                  "I_recall": 0.3448275862068966,
+                  "S_reviewed": 10.0,
+                  "precision": 0.5
+                },
+                "30": {
+                  "I_found": 15.0,
+                  "I_recall": 0.5172413793103449,
+                  "S_reviewed": 15.0,
+                  "precision": 0.5
+                }
+              }
+            },
+            "longer_input": {
+              "auc": 0.4690844233055886,
+              "budgets": {
+                "10": {
+                  "I_found": 5.0,
+                  "I_recall": 0.1724137931034483,
+                  "S_reviewed": 5.0,
+                  "precision": 0.5
+                },
+                "20": {
+                  "I_found": 10.0,
+                  "I_recall": 0.3448275862068966,
+                  "S_reviewed": 10.0,
+                  "precision": 0.5
+                },
+                "30": {
+                  "I_found": 15.0,
+                  "I_recall": 0.5172413793103449,
+                  "S_reviewed": 15.0,
+                  "precision": 0.5
+                }
+              }
+            },
+            "random": {
+              "auc": 0.5,
+              "budgets": {
+                "10": {
+                  "I_found": 5.0,
+                  "I_recall": 0.1724137931034483,
+                  "S_reviewed": 5.0,
+                  "precision": 0.5
+                },
+                "20": {
+                  "I_found": 10.0,
+                  "I_recall": 0.3448275862068966,
+                  "S_reviewed": 10.0,
+                  "precision": 0.5
+                },
+                "30": {
+                  "I_found": 15.0,
+                  "I_recall": 0.5172413793103449,
+                  "S_reviewed": 15.0,
+                  "precision": 0.5
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
