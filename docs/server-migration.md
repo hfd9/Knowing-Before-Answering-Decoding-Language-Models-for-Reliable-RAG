@@ -6,6 +6,8 @@
 
 Git 包含交接、研究计划、代码、测试、环境说明、部分历史归档、当前开发包的计划和清单；是否实际推送以 Git 状态和远端为准。`runs/` 整体被 `.gitignore` 忽略，**不随 clone 迁移**；其中可能有来源快照、未完成运行、封存及评审材料，不应假设 Git 已备份这些内容。模型权重、Conda 环境、显卡和驱动也不由仓库提供。
 
+2026-12-04 asyncio 开发例的四份官方文档／源码快照和四次 CPU 运行在 `runs/cpython-asyncio-feasibility-20261204/`，不随 Git 迁移；来源 SHA-256 见[执行前计划](review/2026-12-04-asyncio-four-calls.md)，seal SHA-256 `4da813c99cd92fa16c554ad96406349354adb2b8d0bb68a0da7e3a7ec0ea6f25`。备份、迁移与来源用途未核；安全恢复完整目录后执行 `python3 -B scripts/verify_cpython_asyncio_dev.py` 核对来源、计划和原始输出，不覆盖或重跑四格。检查不认证文档语义、来源真实性或整个运行环境；系统 Python 和 Conda 构建在仓库外。
+
 2026-12-04 软件版本 CPU 开发例的来源及四次运行在 `runs/cpython-version-feasibility-20261204/`，不随 Git 迁移。完整目录包含官方来源快照和原始输出，原始来源 SHA-256 与运行 seal 见[结果记录](records/2026-12-04-cpython-four-call-results.md)；备份位置、迁移和来源用途未核。保留已有现场，在安全恢复后执行 `python3 -B scripts/check_cpython_evidence_inputs.py` 核验两版文档锚点及已有四格原始输出，另核对更新说明快照 SHA-256；该检查不验证完整运行环境、文档语义或来源真实性，不重新运行四格。系统 3.10.12 与 Conda 3.11.15 不在 Git 中，其构建和依赖同样需要另行核实和处理。
 
 2026-12-02 新增独立的两次结构化提示修订运行，完整目录为 `runs/answer-change-structured-v2-interface-dev/`，seal 哈希和核验见[结果记录](records/2026-12-02-structured-v2-dev-results.md)。它与六次调用目录均需逐项决定并单独安全备份，不在 Git 中；当前备份与迁移权限未核实。恢复时在对应清单、源码、模型与项目环境匹配后用 `/large_disk/wf/miniconda3/envs/kba-rag/bin/python -m scripts.answer_change_structured_v2_dev verify` 核验，若路径迁移先处理下文的旧机路径假设，不覆盖已有运行。原只读迁移脚本不盘点此新目录，也不检查它的 seal。
