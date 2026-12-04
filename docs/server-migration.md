@@ -10,6 +10,8 @@ Git 包含交接、研究计划、代码、测试、环境说明、部分历史�
 
 2026-12-02 [四次单版本诊断](records/2026-12-02-single-version-diagnostic-results.md)已完成，计划和清单在 Git，完整运行目录 `runs/answer-change-single-version-diagnostic-v1/` 被忽略，应经授权安全单独保存、不覆盖；seal 的 SHA-256 为 `06477a91ab56896a60b65aa437c22d7c9e3a656f989d09921132bcc86a64a75d`。完整运行可在环境和模型路径匹配后用 `/large_disk/wf/miniconda3/envs/kba-rag/bin/python -m scripts.answer_change_single_version_diagnostic verify` 核验；部分现场无完整 seal，先检查不重跑。旧只读迁移脚本不检查此新包或运行目录。
 
+2026-12-02 已接收[项目内知情输入复核](records/2026-12-02-irs-informed-input-review.md)：`runs/answer-change-irs-review-intake-v1/` 现存在，包含消息中 JSON 的转录副本、seal、已关联旧回答及空的第二阶段模板，并非独立盲评。该目录不在 Git，含暴露信息；应在有权的安全介质整体保存并核对记录中的哈希，外部备份与迁移权限尚未核实。用户桌面原文件本机不可访问，不能称转录副本与原文件字节一致。恢复前保护已有目录，第二阶段接收按复核指南及现有 seal 验证，不覆盖或重新封存已有现场；不要为迁移读取 380 正文。
+
 2026-11-30 核查时，IRS 和 SEC 两套来源快照各有三个文件，分别在 `runs/answer-change-irs-source-snapshot-v1/` 和 `runs/answer-change-sec-source-snapshot-v1/`；总大小约 732 KiB。原始网页未提交 Git，来源用途和再发布边界仍需分别判断。六次调用目录 `runs/answer-change-three-route-interface-v1/` 及真实 IRS 评审接收目录 `runs/answer-change-irs-review-intake-v1/` 当时都不存在；日后可能改变。`runs/` 中其余数据可能包括受限或封存材料，不为迁移而读取 380 题正文，也不自动公开或上传整个目录。
 
 ## 离开旧服务器前
