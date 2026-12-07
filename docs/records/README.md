@@ -1,5 +1,7 @@
 # 实验与动作记录索引
 
+2026-12-07 [60题 CPU 可行性与去留](2026-12-07-cpu-feasibility-decision.md)：找回原dense分数，K20净挽回7、相对oracle最多再增5；限定范围精确重叠为0、论文重叠未知，环境主要指纹一致，暂缓probe前向。
+
 2026-12-07 [候选首轮 tokenizer 检查](2026-12-07-candidate-tokenizer-check.md)：60条旧P0/chat不截断长度251–1755，仅CPU tokenizer，不认证模型或语义。
 
 2026-12-07 [冻结 probe 适配第四阶段](2026-12-07-probe-adaptation-phase4.md)：只读核目录、probe哈希与渲染接口；候选token、权利、重叠及模型环境未核，不放行新前向。
