@@ -1,5 +1,7 @@
 # 项目交接入口：先读本文件
 
+最新准备（2026-12-07）见[局部重排探索口径](docs/review/2026-12-07-paired-routing-exploration-plan.md)和[第二阶段](docs/records/2026-12-07-paired-routing-phase2.md)。已在计算路由前固定已暴露 QASPER 60题 dense前五→同十段 BGE前五、K=10/20/30、首五平均重排logit排序与随机，先检查哈希/ID/BGE排序再离线核验；BGE全题打分有成本，非原首轮信号，probe无分数，非独立验证或GPU授权。旧十题暂停、380封存、原预算不变。
+
 最新交接（2026-12-07）见[公开配对数据第一阶段](docs/records/2026-12-07-paired-candidate-phase1.md)。hyde-align 固定提交 QASPER dev 60题、51篇，实际核验完整段落池哈希及题号连接；dense 前十、BGE/Jev选择、重排 logits 和 BGE/Jev 双臂答案可得，本 probe 分数不存在、重叠和权利未核。第一五段→BGE 全切换证据挽回12损失3，非 K 路由；下一步冻结前协议及 CPU 校验，不自动前向/GPU。旧十题暂停、380封存、原预算不变。
 
 最新交接（2026-12-07）见[公开逐题双方法候选](docs/records/2026-12-07-public-paired-retrieval-candidate.md)。另一 pouyapd/TrustRAG 固定 v1.1.0 发布 QASPER dev 290 题多方法金证据排名；BM25→BGE 前5事后配对挽回43、损失17，但仅任一片段重叠，已知正确文章，非 K 预算路由或 probe／答案效果。已查两文件无完整排序片段及分数，继续只读查同批可恢复输入；无模型/GPU，暂不立题。旧十题暂停、380 封存、原预算不变。
