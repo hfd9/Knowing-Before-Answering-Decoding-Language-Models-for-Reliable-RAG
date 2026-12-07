@@ -1,5 +1,7 @@
 # 实验与动作记录索引
 
+2026-12-07 [独立论文候选比较](2026-12-07-paper-topic-comparison.md)：新近邻覆盖生成前probe与检索评估参照敏感性；无满足独立立项条件者，仅保留固定预算路由的参照敏感性作只读核查。
+
 2026-12-07 [60题 CPU 可行性与去留](2026-12-07-cpu-feasibility-decision.md)：找回原dense分数，K20净挽回7、相对oracle最多再增5；限定范围精确重叠为0、论文重叠未知，环境主要指纹一致，暂缓probe前向。
 
 2026-12-07 [候选首轮 tokenizer 检查](2026-12-07-candidate-tokenizer-check.md)：60条旧P0/chat不截断长度251–1755，仅CPU tokenizer，不认证模型或语义。
