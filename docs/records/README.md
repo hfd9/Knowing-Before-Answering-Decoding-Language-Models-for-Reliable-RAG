@@ -1,5 +1,7 @@
 # 实验与动作记录索引
 
+2026-12-07 [候选首轮 tokenizer 检查](2026-12-07-candidate-tokenizer-check.md)：60条旧P0/chat不截断长度251–1755，仅CPU tokenizer，不认证模型或语义。
+
 2026-12-07 [冻结 probe 适配第四阶段](2026-12-07-probe-adaptation-phase4.md)：只读核目录、probe哈希与渲染接口；候选token、权利、重叠及模型环境未核，不放行新前向。
 
 2026-12-07 [局部重排同预算 CPU 重放](2026-12-07-paired-routing-phase3.md)：固定已暴露60题、K及logit排序，输入身份和排序检查通过；不含probe对照。
